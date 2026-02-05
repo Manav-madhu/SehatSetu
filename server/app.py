@@ -6,7 +6,7 @@ import os
 app = Flask(__name__)
 
 # Gemini setup
-genai.configure(api_key="AIzaSyB7JdOLtb4aPnGnezWX2Z841Yzqg3TvvSg")
+genai.configure(api_key=os.environ.get("GeminiKey"))
 model = genai.GenerativeModel("gemini-3-flash-preview")
 
 @app.route("/voice", methods=["POST"])
